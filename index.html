@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>My Study Hub – MCQ Practice</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Slide-out Navigation Drawer Backdrop -->
+  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Slide-out Navigation Drawer -->
+  <aside id="navDrawer" class="nav-drawer" aria-label="Main Navigation">
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title">My Study Hub</h2>
+        <p class="drawer-subtitle">Offline MCQ Practice</p>
+      </div>
+      <button id="closeDrawerBtn" class="icon-btn" aria-label="Close menu">✕</button>
+    </div>
+
+    <nav class="drawer-nav">
+      <button class="nav-item active" data-view="home">🏠 Home</button>
+      <div class="nav-divider">Subjects</div>
+      <button class="nav-item" data-view="subject-history">🏛️ History</button>
+      <button class="nav-item" data-view="subject-polity">⚖️ Polity</button>
+      <button class="nav-item" data-view="subject-geography">🌍 Geography</button>
+      <button class="nav-item" data-view="subject-economics">📈 Economics</button>
+      <button class="nav-item" data-view="subject-science">🔬 Science</button>
+      <div class="nav-divider">Library &amp; Tools</div>
+      <button class="nav-item" data-view="all-quizzes">📚 All Quizzes</button>
+      <button class="nav-item" data-view="recent">🕒 Recently Added</button>
+      <button class="nav-item" data-view="search">🔍 Search</button>
+      <button class="nav-item" data-view="add-quiz">➕ Add Quiz</button>
+      <button class="nav-item" data-view="settings">⚙️ Settings</button>
+    </nav>
+  </aside>
+
+  <!-- Top App Bar -->
+  <header class="app-header">
+    <button id="openDrawerBtn" class="icon-btn header-btn" aria-label="Open menu">☰</button>
+    <div class="header-title-wrap">
+      <h1 id="pageTitle" class="app-title">My Study Hub</h1>
+      <span class="app-tagline">MCQ Practice</span>
+    </div>
+    <button id="themeToggleBtn" class="icon-btn header-btn" aria-label="Toggle dark mode" title="Switch Theme">🌙</button>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="mainContent" class="main-content">
+    <!-- Quick Summary Banner -->
+    <section class="summary-banner" aria-label="Quick Progress Summary">
+      <div class="summary-stat">
+        <span class="stat-value" id="statTotalQuizzes">0</span>
+        <span class="stat-label">Quizzes</span>
+      </div>
+      <div class="summary-stat">
+        <span class="stat-value" id="statAttempted">0</span>
+        <span class="stat-label">Attempted</span>
+      </div>
+      <div class="summary-stat">
+        <span class="stat-value" id="statAccuracy">0%</span>
+        <span class="stat-label">Accuracy</span>
+      </div>
+    </section>
+
+    <!-- Section Header -->
+    <div class="section-header">
+      <h2 class="section-title">Subject Folders</h2>
+      <button id="quickAddBtn" class="btn-primary btn-sm" data-view="add-quiz">+ Add Quiz</button>
+    </div>
+
+    <!-- 5 Subject Folder Cards -->
+    <section id="subjectGrid" class="subject-grid" aria-label="Subjects">
+      <article class="subject-card" data-subject="history">
+        <div class="subject-icon">🏛️</div>
+        <div class="subject-info">
+          <h3 class="subject-name">History</h3>
+          <p class="subject-meta">
+            <span>0 Quizzes</span> • <span>0 Questions</span>
+          </p>
+        </div>
+        <button class="btn-open" data-view="subject-history">Open</button>
+      </article>
+
+      <article class="subject-card" data-subject="polity">
+        <div class="subject-icon">⚖️</div>
+        <div class="subject-info">
+          <h3 class="subject-name">Polity</h3>
+          <p class="subject-meta">
+            <span>0 Quizzes</span> • <span>0 Questions</span>
+          </p>
+        </div>
+        <button class="btn-open" data-view="subject-polity">Open</button>
+      </article>
+
+      <article class="subject-card" data-subject="geography">
+        <div class="subject-icon">🌍</div>
+        <div class="subject-info">
+          <h3 class="subject-name">Geography</h3>
+          <p class="subject-meta">
+            <span>0 Quizzes</span> • <span>0 Questions</span>
+          </p>
+        </div>
+        <button class="btn-open" data-view="subject-geography">Open</button>
+      </article>
+
+      <article class="subject-card" data-subject="economics">
+        <div class="subject-icon">📈</div>
+        <div class="subject-info">
+          <h3 class="subject-name">Economics</h3>
+          <p class="subject-meta">
+            <span>0 Quizzes</span> • <span>0 Questions</span>
+          </p>
+        </div>
+        <button class="btn-open" data-view="subject-economics">Open</button>
+      </article>
+
+      <article class="subject-card" data-subject="science">
+        <div class="subject-icon">🔬</div>
+        <div class="subject-info">
+          <h3 class="subject-name">Science</h3>
+          <p class="subject-meta">
+            <span>0 Quizzes</span> • <span>0 Questions</span>
+          </p>
+        </div>
+        <button class="btn-open" data-view="subject-science">Open</button>
+      </article>
+    </section>
+
+    <!-- Status Notice for Step 1 -->
+    <div id="statusToast" class="status-toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Quick Navigation">
+    <button class="bottom-nav-item active" data-view="home">
+      <span class="bottom-icon">🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="bottom-nav-item" data-view="all-quizzes">
+      <span class="bottom-icon">📚</span>
+      <span>Quizzes</span>
+    </button>
+    <button class="bottom-nav-item" data-view="add-quiz">
+      <span class="bottom-icon">➕</span>
+      <span>Add</span>
+    </button>
+    <button class="bottom-nav-item" data-view="search">
+      <span class="bottom-icon">🔍</span>
+      <span>Search</span>
+    </button>
+    <button class="bottom-nav-item" data-view="settings">
+      <span class="bottom-icon">⚙️</span>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
