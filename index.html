@@ -43,96 +43,30 @@
     <button id="openDrawerBtn" class="icon-btn header-btn" aria-label="Open menu">☰</button>
     <div class="header-title-wrap">
       <h1 id="pageTitle" class="app-title">My Study Hub</h1>
-      <span class="app-tagline">MCQ Practice</span>
+      <span id="pageSubtitle" class="app-tagline">MCQ Practice</span>
     </div>
     <button id="themeToggleBtn" class="icon-btn header-btn" aria-label="Toggle dark mode" title="Switch Theme">🌙</button>
   </header>
 
-  <!-- Main Content Area -->
-  <main id="mainContent" class="main-content">
-    <!-- Quick Summary Banner -->
-    <section class="summary-banner" aria-label="Quick Progress Summary">
-      <div class="summary-stat">
-        <span class="stat-value" id="statTotalQuizzes">0</span>
-        <span class="stat-label">Quizzes</span>
-      </div>
-      <div class="summary-stat">
-        <span class="stat-value" id="statAttempted">0</span>
-        <span class="stat-label">Attempted</span>
-      </div>
-      <div class="summary-stat">
-        <span class="stat-value" id="statAccuracy">0%</span>
-        <span class="stat-label">Accuracy</span>
-      </div>
-    </section>
+  <!-- Dynamic Main Content Area -->
+  <main id="mainContent" class="main-content"></main>
 
-    <!-- Section Header -->
-    <div class="section-header">
-      <h2 class="section-title">Subject Folders</h2>
-      <button id="quickAddBtn" class="btn-primary btn-sm" data-view="add-quiz">+ Add Quiz</button>
+  <!-- Full-Screen Independent HTML Quiz Runner -->
+  <div id="quizRunnerOverlay" class="quiz-runner-overlay" hidden>
+    <div class="runner-topbar">
+      <button id="exitQuizBtn" class="runner-exit-btn">← Exit</button>
+      <span id="runnerTitle" class="runner-title">Quiz</span>
     </div>
+    <iframe
+      id="quizFrame"
+      class="quiz-iframe"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-modals"
+      title="HTML Quiz Runner"
+    ></iframe>
+  </div>
 
-    <!-- 5 Subject Folder Cards -->
-    <section id="subjectGrid" class="subject-grid" aria-label="Subjects">
-      <article class="subject-card" data-subject="history">
-        <div class="subject-icon">🏛️</div>
-        <div class="subject-info">
-          <h3 class="subject-name">History</h3>
-          <p class="subject-meta">
-            <span>0 Quizzes</span> • <span>0 Questions</span>
-          </p>
-        </div>
-        <button class="btn-open" data-view="subject-history">Open</button>
-      </article>
-
-      <article class="subject-card" data-subject="polity">
-        <div class="subject-icon">⚖️</div>
-        <div class="subject-info">
-          <h3 class="subject-name">Polity</h3>
-          <p class="subject-meta">
-            <span>0 Quizzes</span> • <span>0 Questions</span>
-          </p>
-        </div>
-        <button class="btn-open" data-view="subject-polity">Open</button>
-      </article>
-
-      <article class="subject-card" data-subject="geography">
-        <div class="subject-icon">🌍</div>
-        <div class="subject-info">
-          <h3 class="subject-name">Geography</h3>
-          <p class="subject-meta">
-            <span>0 Quizzes</span> • <span>0 Questions</span>
-          </p>
-        </div>
-        <button class="btn-open" data-view="subject-geography">Open</button>
-      </article>
-
-      <article class="subject-card" data-subject="economics">
-        <div class="subject-icon">📈</div>
-        <div class="subject-info">
-          <h3 class="subject-name">Economics</h3>
-          <p class="subject-meta">
-            <span>0 Quizzes</span> • <span>0 Questions</span>
-          </p>
-        </div>
-        <button class="btn-open" data-view="subject-economics">Open</button>
-      </article>
-
-      <article class="subject-card" data-subject="science">
-        <div class="subject-icon">🔬</div>
-        <div class="subject-info">
-          <h3 class="subject-name">Science</h3>
-          <p class="subject-meta">
-            <span>0 Quizzes</span> • <span>0 Questions</span>
-          </p>
-        </div>
-        <button class="btn-open" data-view="subject-science">Open</button>
-      </article>
-    </section>
-
-    <!-- Status Notice for Step 1 -->
-    <div id="statusToast" class="status-toast" role="status" aria-live="polite"></div>
-  </main>
+  <!-- Toast Notification -->
+  <div id="statusToast" class="status-toast" role="status" aria-live="polite"></div>
 
   <!-- Mobile Bottom Navigation -->
   <nav class="bottom-nav" aria-label="Quick Navigation">
