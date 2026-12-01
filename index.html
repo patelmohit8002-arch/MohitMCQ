@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1d4ed8" />
   <title>My Study Hub – MCQ Practice</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Slide-out Navigation Drawer Backdrop -->
   <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
 
-  <!-- Slide-out Navigation Drawer -->
   <aside id="navDrawer" class="nav-drawer" aria-label="Main Navigation">
     <div class="drawer-header">
       <div>
@@ -23,6 +23,7 @@
 
     <nav class="drawer-nav">
       <button class="nav-item active" data-view="home">🏠 Home</button>
+      <button class="nav-item" data-view="progress">📊 Progress Dashboard</button>
       <div class="nav-divider">Subjects</div>
       <button class="nav-item" data-view="subject-history">🏛️ History</button>
       <button class="nav-item" data-view="subject-polity">⚖️ Polity</button>
@@ -38,17 +39,15 @@
     </nav>
   </aside>
 
-  <!-- Top App Bar -->
   <header class="app-header">
     <button id="openDrawerBtn" class="icon-btn header-btn" aria-label="Open menu">☰</button>
     <div class="header-title-wrap">
       <h1 id="pageTitle" class="app-title">My Study Hub</h1>
       <span id="pageSubtitle" class="app-tagline">MCQ Practice</span>
     </div>
-    <button id="themeToggleBtn" class="icon-btn header-btn" aria-label="Toggle dark mode" title="Switch Theme">🌙</button>
+    <button id="themeToggleBtn" class="icon-btn header-btn" aria-label="Toggle dark mode">🌙</button>
   </header>
 
-  <!-- Dynamic Main Content Area -->
   <main id="mainContent" class="main-content"></main>
 
   <!-- Full-Screen Independent HTML Quiz Runner -->
@@ -65,10 +64,28 @@
     ></iframe>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Quick Save Score Modal (Appears on Exit) -->
+  <div id="scoreModal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <h3 class="section-title" style="margin-bottom: 6px;">Save Quiz Progress?</h3>
+      <p id="scoreModalQuizName" class="subject-meta" style="margin-bottom: 14px;"></p>
+      <div class="form-group">
+        <label class="form-label" for="attemptedInput">Total Questions Attempted</label>
+        <input id="attemptedInput" class="form-control" type="number" min="1" placeholder="e.g., 50" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="correctInput">Correct Answers</label>
+        <input id="correctInput" class="form-control" type="number" min="0" placeholder="e.g., 42" />
+      </div>
+      <div class="quiz-actions">
+        <button id="skipScoreBtn" class="btn-secondary btn-sm">Skip</button>
+        <button id="saveScoreBtn" class="btn-primary btn-sm">Save Score</button>
+      </div>
+    </div>
+  </div>
+
   <div id="statusToast" class="status-toast" role="status" aria-live="polite"></div>
 
-  <!-- Mobile Bottom Navigation -->
   <nav class="bottom-nav" aria-label="Quick Navigation">
     <button class="bottom-nav-item active" data-view="home">
       <span class="bottom-icon">🏠</span>
@@ -82,9 +99,9 @@
       <span class="bottom-icon">➕</span>
       <span>Add</span>
     </button>
-    <button class="bottom-nav-item" data-view="search">
-      <span class="bottom-icon">🔍</span>
-      <span>Search</span>
+    <button class="bottom-nav-item" data-view="progress">
+      <span class="bottom-icon">📊</span>
+      <span>Progress</span>
     </button>
     <button class="bottom-nav-item" data-view="settings">
       <span class="bottom-icon">⚙️</span>
