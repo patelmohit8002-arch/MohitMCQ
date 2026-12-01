@@ -1,0 +1,19 @@
+{
+  "name": "My Study Hub – MCQ Practice",
+  "short_name": "Study Hub",
+  "description": "Personal Offline MCQ Practice Hub for History, Polity, Geography, Economics & Science",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
